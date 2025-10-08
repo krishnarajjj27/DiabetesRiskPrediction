@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Disease Prediction System | AI-Powered Health Assessment</title>
+    <meta name="description" content="Advanced AI-powered disease prediction system for diabetes risk assessment with professional medical interface">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Professional Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>Disease Prediction System</h1>
+            <p class="header-subtitle">AI-Powered Diabetes Risk Assessment Platform</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Main Assessment Card -->
+        <div class="main-card">
+            <div class="card-header">
+                <h2>Medical Health Assessment</h2>
+                <p>Complete the form below for disease risk analysis</p>
+            </div>
+            
+            <div class="card-body">
+                <div class="form-container">
+                    <form action="/predict" method="POST" id="healthAssessmentForm">
+                        <div class="form-grid">
+                            <!-- Personal Information Section -->
+                            <div class="form-section">
+                                <h3 class="section-title">Personal Information</h3>
+                                
+                                <div class="form-group">
+                                    <label for="Age" class="form-label">Age (Years)</label>
+                                    <input type="number" 
+                                           class="form-input"
+                                           id="Age" 
+                                           name="Age" 
+                                           min="1" 
+                                           max="120" 
+                                           step="1" 
+                                           required
+                                           placeholder="Enter patient age"
+                                           autocomplete="age">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="Pregnancies" class="form-label">Number of Pregnancies</label>
+                                    <input type="number" 
+                                           class="form-input"
+                                           id="Pregnancies" 
+                                           name="Pregnancies" 
+                                           min="0" 
+                                           max="20" 
+                                           step="1" 
+                                           required
+                                           placeholder="Enter total pregnancies"
+                                           autocomplete="off">
+                                </div>
+                            </div>
+
+                            <!-- Vital Signs Section -->
+                            <div class="form-section">
+                                <h3 class="section-title">Vital Signs & Measurements</h3>
+                                
+                                <div class="form-group">
+                                    <label for="BloodPressure" class="form-label">Diastolic Blood Pressure (mmHg)</label>
+                                    <input type="number" 
+                                           class="form-input"
+                                           id="BloodPressure" 
+                                           name="BloodPressure" 
+                                           min="40" 
+                                           max="200" 
+                                           step="1" 
+                                           required
+                                           placeholder="e.g., 80"
+                                           autocomplete="off">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="BMI" class="form-label">Body Mass Index (BMI)</label>
+                                    <input type="number" 
+                                           class="form-input"
+                                           id="BMI" 
+                                           name="BMI" 
+                                           min="10" 
+                                           max="70" 
+                                           step="0.1" 
+                                           required
+                                           placeholder="e.g., 24.5"
+                                           autocomplete="off">
+                                </div>
+                            </div>
+
+                            <!-- Laboratory Results Section -->
+                            <div class="form-section">
+                                <h3 class="section-title">Laboratory Results</h3>
+                                
+                                <div class="form-group">
+                                    <label for="Glucose" class="form-label">Plasma Glucose (mg/dL)</label>
+                                    <input type="number" 
+                                           class="form-input"
+                                           id="Glucose" 
+                                           name="Glucose" 
+                                           min="50" 
+                                           max="300" 
+                                           step="1" 
+                                           required
+                                           placeholder="e.g., 120"
+                                           autocomplete="off">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="Insulin" class="form-label">2-Hour Serum Insulin (μU/mL)</label>
+                                    <input type="number" 
+                                           class="form-input"
+                                           id="Insulin" 
+                                           name="Insulin" 
+                                           min="0" 
+                                           max="1000" 
+                                           step="1" 
+                                           required
+                                           placeholder="e.g., 85"
+                                           autocomplete="off">
+                                </div>
+                            </div>
+
+                            <!-- Physical Measurements Section -->
+                            <div class="form-section">
+                                <h3 class="section-title">Physical Measurements</h3>
+                                
+                                <div class="form-group">
+                                    <label for="SkinThickness" class="form-label">Triceps Skin Thickness (mm)</label>
+                                    <input type="number" 
+                                           class="form-input"
+                                           id="SkinThickness" 
+                                           name="SkinThickness" 
+                                           min="0" 
+                                           max="100" 
+                                           step="1" 
+                                           required
+                                           placeholder="e.g., 25"
+                                           autocomplete="off">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="DiabetesPedigreeFunction" class="form-label">Diabetes Pedigree Function</label>
+                                    <input type="number" 
+                                           class="form-input"
+                                           id="DiabetesPedigreeFunction" 
+                                           name="DiabetesPedigreeFunction" 
+                                           min="0" 
+                                           max="3" 
+                                           step="0.001" 
+                                           required
+                                           placeholder="e.g., 0.627"
+                                           autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            Check Result
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        {% if prediction_text %}
+        <div class="result {% if 'High likelihood' in prediction_text %}positive{% else %}negative{% endif %}">
+            <p><strong>{{ prediction_text }}</strong></p>
+            {% if probability_text %}
+            <p>{{ probability_text }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Professional Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Professional Disease Prediction System | Advanced AI Healthcare Technology</p>
+        </footer>
+    </div>
+</body>
+</html>
